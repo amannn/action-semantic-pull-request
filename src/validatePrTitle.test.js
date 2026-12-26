@@ -369,6 +369,12 @@ describe('custom types', () => {
     }
   });
 
+  it('allows custom types containing emojis or spaces', async () => {
+    await validatePrTitle('📦 ci: run tests', {
+      types: ['📦 ci']
+    });
+  });
+
   it('throws for PR titles with an unknown type', async () => {
     await expect(
       validatePrTitle('fix: Foobar', {types: ['foo', 'bar']})

@@ -24,6 +24,9 @@ export default async function validatePrTitle(
   if (!types) types = defaultTypes;
 
   const {parser: parserOpts} = await conventionalCommitsConfig();
+  if (!headerPattern && types && types !== defaultTypes) {
+    parserOpts.headerPattern = /^([\s\S]*?)(?:\(([\s\S]*?)\))?: ([\s\S]*)$/;
+  }
   if (headerPattern) {
     parserOpts.headerPattern = headerPattern;
   }
