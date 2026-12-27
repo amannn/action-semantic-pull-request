@@ -1,5 +1,11 @@
 # Changelog
 
+## [6.1.5](https://github.com/amannn/action-semantic-pull-request/compare/v6.1.4...v6.1.5) (2026-12-27)
+
+### Bug Fixes
+
+* match explicitly empty scopes in disallowScopes ([#331](https://github.com/amannn/action-semantic-pull-request/issues/331)) ([c2875d3](https://github.com/amannn/action-semantic-pull-request/commit/c2875d33fcc60588a6757a5ab2bddb78753f21d5))
+
 ## [6.1.4](https://github.com/amannn/action-semantic-pull-request/compare/v6.1.3...v6.1.4) (2026-11-24)
 
 ### Bug Fixes
