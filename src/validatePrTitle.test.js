@@ -237,6 +237,15 @@ describe('defined scopes', () => {
     });
 
     describe('disallow scopes', () => {
+      it('matches an explicitly empty scope while allowing omitted scopes', async () => {
+        const options = {disallowScopes: ['^$']};
+        await validatePrTitle('feat: Add a feature', options);
+        await validatePrTitle('feat(): Add a feature');
+        await expect(
+          validatePrTitle('feat(): Add a feature', options)
+        ).rejects.toThrow('Empty scope is disallowed');
+      });
+
       it('passes when a single scope is provided, but not present in disallowScopes with one item', async () => {
         await validatePrTitle('fix(core): Bar', {disallowScopes: ['release']});
       });

@@ -106,6 +106,16 @@ export default async function validatePrTitle(
     );
   }
 
+  if (
+    !headerPattern &&
+    prTitle.startsWith(`${result.type}()`) &&
+    isDisallowedScope('')
+  ) {
+    throw new Error(
+      `Empty scope is disallowed in pull request title "${prTitle}".`
+    );
+  }
+
   const disallowedScopes = givenScopes
     ? givenScopes.filter(isDisallowedScope)
     : [];
